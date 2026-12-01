@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/chamados")
+
 public class chamadosController {
 
     private final chamadoService chamadoService;
@@ -29,10 +30,14 @@ public class chamadosController {
     }
     @GetMapping("/{id}")
     public ResponseEntity<cadastrarChamado> buscarPorId(@PathVariable Long id) {
-        return chamadoService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        return chamadoService.buscarPorId(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<cadastrarChamado> atualizar(@PathVariable Long id, @Valid @RequestBody cadastrarChamado chamados) {
+        return chamadoService.atualizar(id, chamados).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         if (!chamadoService.excluir(id)) {

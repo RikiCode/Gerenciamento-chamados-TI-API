@@ -15,8 +15,8 @@ public class chamadoService {
         this.chamadoRepository = chamadoRepository;
     }
 
-    public cadastrarChamado cadastrar(cadastrarChamado chamado) {
-        return chamadoRepository.save(chamado);
+    public cadastrarChamado cadastrar(cadastrarChamado chamados) {
+        return chamadoRepository.save(chamados);
     }
 
     public List<cadastrarChamado> listar() {
@@ -25,6 +25,17 @@ public class chamadoService {
 
     public Optional<cadastrarChamado> buscarPorId(Long id) {
         return chamadoRepository.findById(id);
+    }
+
+    public Optional<cadastrarChamado> atualizar(Long id, cadastrarChamado dadosNovos) {
+        return chamadoRepository.findById(id)
+                .map(existente -> {
+                    existente.setNomeSolicitante(dadosNovos.getNomeSolicitante());
+                    existente.setTitulo(dadosNovos.getTitulo());
+                    existente.setDescricao(dadosNovos.getDescricao());
+                    existente.setPrioridade(dadosNovos.getPrioridade());
+                    return chamadoRepository.save(existente);
+                });
     }
 
     public boolean excluir(Long id) {
