@@ -1,6 +1,6 @@
 # API de Gerenciamento de Chamados
-#### Aluno: Paulo Vitor de Souza Dias.
-#### Matricula:2400151
+-  Aluno: Paulo Vitor de Souza Dias.
+-  Matricula:2400151
 
 API REST desenvolvida em Java com Spring Boot para cadastrar, listar, consultar, atualizar e excluir chamados.
 
@@ -89,7 +89,7 @@ A aplicação iniciará em:
 
 ```text
 http://localhost:8080
-``>
+```
 
 ## Endpoints
 
@@ -148,7 +148,7 @@ Exemplo:
 
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:8080/chamados" -Method Get
-``>
+```
 
 ### Buscar chamado por ID
 
