@@ -3,7 +3,6 @@ package com.example.chamados.domain.cadastrar;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import com.example.chamados.domain.Prioridade;
 import lombok.Getter;
@@ -26,14 +25,15 @@ import lombok.Setter;
 public class cadastrarChamado {
     @Id @GeneratedValue( strategy = GenerationType.IDENTITY)
     Long id;
-    @NotBlank @Size(max = 120)
+    @NotBlank(message = "O nome do solicitante é obrigatório") @Size(max = 120)
     String nomeSolicitante;
-    @NotBlank @Size(max = 80)
+    @NotBlank(message = "O título é obrigatório") @Size(max = 80)
     String titulo;
-    @NotBlank @Size(max = 200)
+    @Size(max = 200, message = "A descrição deve ter no máximo 200 caracteres")
     String descricao;
-    @NotNull @Enumerated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     Prioridade prioridade;
-
-
+    public void setPrioridade(Prioridade prioridade){
+        this.prioridade = prioridade == null ? Prioridade.BAIXA : prioridade;
+    }
 }
