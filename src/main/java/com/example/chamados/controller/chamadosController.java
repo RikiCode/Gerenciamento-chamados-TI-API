@@ -1,12 +1,11 @@
 package com.example.chamados.controller;
 
 import com.example.chamados.domain.cadastrar.cadastrarChamado;
-import com.example.chamados.repository.chamadoRepository;
+import com.example.chamados.service.chamadoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.function.EntityResponse;
 
 import java.util.List;
 
@@ -14,30 +13,32 @@ import java.util.List;
 @RequestMapping("/")
 public class chamadosController {
 
-    private final chamadoRepository chamadoRepository;
+    private final chamadoService chamadoService;
 
-    public chamadosController(chamadoRepository chamadoRepository) {
-        this.chamadoRepository = chamadoRepository;
+    public chamadosController(chamadoService chamadoService) {
+        this.chamadoService = chamadoService;
     }
-
     @PostMapping
     public ResponseEntity<cadastrarChamado> cadastrar(@Valid @RequestBody cadastrarChamado chamados) {
-        cadastrarChamado salvo = chamadoRepository.save(chamados);
+        cadastrarChamado salvo = chamadoService.cadastrar(chamados);
         return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
     }
-
-    @GetMapping("/{id}")
+    @GetMapping
     public List<cadastrarChamado> listar() {
-        return chamadoRepository.findAll();
+        return chamadoService.listar();
     }
-
+    @GetMapping("/{id}")
+    public ResponseEntity<cadastrarChamado> buscarPorId(@PathVariable Long id) {
+        return chamadoService.buscarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
-        if (!chamadoRepository.existsById(id)) {
+        if (!chamadoService.excluir(id)) {
             return ResponseEntity.notFound().build();
         }
 
-        chamadoRepository.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 }
